@@ -22,14 +22,12 @@ public class NiconiconiiSubsystem extends SubsystemBase {
     }
 
     public void florIn() {
-        intake.setPower(1);
-        flor.setPosition(0);
+        flor.setPosition(1);
     }//HAY QUE AJUSTAR LAS POSICIONES DE LA FLOOOORRRR
 
     public void florGetOut() {
-        flor.setPosition(0.5);
+        flor.setPosition(0.35);
     }
-
 
     public void intakeOut() {
         intake.setPower(-1);

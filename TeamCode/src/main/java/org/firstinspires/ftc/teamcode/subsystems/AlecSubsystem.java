@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.bylazar.telemetry.PanelsTelemetry;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -20,19 +21,23 @@ public class AlecSubsystem extends SubsystemBase {
         transfer.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
+    public void periodic() {
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("posicion para", parabolas.getPosition());
+    }
+
     public void transferIn() {
-        transfer.setPower(-1);
-        parabolas.setPosition(0.5); //close
+        transfer.setPower(-0.6);
+        parabolas.setPosition(0.9); //close
     }
 
     public void transferOut() {
         transfer.setPower(1);
-        parabolas.setPosition(0.9); //open
+        parabolas.setPosition(0.3); //open
     }
 
     public void transferShoot() {
         transfer.setPower(-0.4);
-        parabolas.setPosition(0.9); //open
+        parabolas.setPosition(0.3); //open
     }
 
     public void transferOff() {

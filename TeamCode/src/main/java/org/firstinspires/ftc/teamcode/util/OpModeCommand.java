@@ -7,6 +7,7 @@ import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
+import org.firstinspires.ftc.teamcode.Alliance;
 import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LLSubsystem;
@@ -24,16 +25,14 @@ public abstract class OpModeCommand extends OpMode {
 
    // public PedroSubsystem pedroSubsystem;
 
-   // public final Alliance alliance;
-
-
+    public final Alliance alliance;
 
 
     private List<Subsystem> subsystems;
 
-  /*  public OpModeCommand(Alliance alliance) {
+    public OpModeCommand(Alliance alliance) {
         this.alliance = alliance;
-    }*/
+    }
 
     //corre el scheduler
     public void run() {
@@ -49,7 +48,7 @@ public abstract class OpModeCommand extends OpMode {
         CommandScheduler.getInstance().reset();
 
         subsystems = List.of(
-                llSubsystem = new LLSubsystem(hardwareMap),
+                llSubsystem = new LLSubsystem(hardwareMap, alliance),
              //   pedroSubsystem = new PedroSubsystem(hardwareMap),
                 intakeSubsystem = new NiconiconiiSubsystem(hardwareMap),
                 shooterSubsystem = new AndreaSubsystem(hardwareMap,llSubsystem),
@@ -70,19 +69,6 @@ public abstract class OpModeCommand extends OpMode {
         CommandScheduler.getInstance().run();
         PanelsTelemetry.INSTANCE.getTelemetry().update();
         run();
-
-
-
-       /* TelemetryPacket packet = new TelemetryPacket();
-
-        for(Subsystem subsystem : subsystems) {
-            if(subsystem instanceof LoggedSubsystem) {
-                ((LoggedSubsystem)subsystem).log(packet);
-            }
-        }*/
-
-        //FtcDashboard.getInstance().sendTelemetryPacket(packet);
-
     }
 
     public abstract void initialize();

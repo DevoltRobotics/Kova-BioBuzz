@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.bylazar.configurables.annotations.Configurable;
-import com.bylazar.telemetry.PanelsTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.button.Trigger;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
@@ -15,7 +14,6 @@ import org.firstinspires.ftc.teamcode.command.shooter.AndreaLLShootCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaShootCmd;
 import org.firstinspires.ftc.teamcode.command.transfer.TransferInCmd;
 import org.firstinspires.ftc.teamcode.command.transfer.TransferOutCmd;
-import org.firstinspires.ftc.teamcode.util.KovaOpMode;
 import org.firstinspires.ftc.teamcode.util.OpModeCommand;
 
 @TeleOp(name = "Test")
@@ -27,8 +25,8 @@ public class Test extends OpModeCommand {
     public static double pollenTargetVelocity = 2600;
     public static double nectarTargetVelocity = 2600;
 
-    public Test(){
-
+    public Test() {
+        super(Alliance.ANY);
     }
 
     @Override

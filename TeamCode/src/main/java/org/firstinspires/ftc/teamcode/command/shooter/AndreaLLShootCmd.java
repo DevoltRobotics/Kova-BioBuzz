@@ -13,19 +13,28 @@ public class AndreaLLShootCmd extends CommandBase {
     LLSubsystem llSubsystem;
     AlecSubsystem transSubsystem;
 
-    static InterpLUT lut = new InterpLUT();
+    static InterpLUT nectarLUT = new InterpLUT();
+    static InterpLUT pollenLUT = new InterpLUT();
 
     static  {
-        lut.add(0, 1600);
-        lut.add(0.25, 1450);
-        lut.add(0.42, 1400);
-        lut.add(0.72, 1250);
-        lut.add(3.2, 1050);
-        lut.add(6, 1100);
+        nectarLUT.add(0, 1600);
+        nectarLUT.add(0.25, 1450);
+        nectarLUT.add(0.42, 1400);
+        nectarLUT.add(0.72, 1250);
+        nectarLUT.add(3.2, 1050);
+        nectarLUT.add(6, 1100);
+
+        nectarLUT.createLUT();
 
 
+        pollenLUT.add(0, 1600);
+        pollenLUT.add(0.25, 1450);
+        pollenLUT.add(0.42, 1400);
+        pollenLUT.add(0.72, 1250);
+        pollenLUT.add(3.2, 1050);
+        pollenLUT.add(6, 1100);
 
-        lut.createLUT();
+        pollenLUT.createLUT();
     }; //AHORITA AJUSTAR ESTA TABLAAA (tA imput, shooterVel output)
 
     public AndreaLLShootCmd(AndreaSubsystem subsystem, LLSubsystem llSubsystem, AlecSubsystem transSubsystem) {
@@ -39,13 +48,11 @@ public class AndreaLLShootCmd extends CommandBase {
 
     @Override
     public void execute() {
-
         if (llSubsystem.getTA() != null) {
-            subsystem.setPollenTargetVelocity(lut.get(llSubsystem.getTA()));
-            subsystem.setNectarTargetVelocity(lut.get(llSubsystem.getTA()));
+            subsystem.setPollenTargetVelocity(pollenLUT.get(llSubsystem.getTA()));
+            subsystem.setNectarTargetVelocity(nectarLUT.get(llSubsystem.getTA()));
             transSubsystem.transferShoot();
         }
-
     }
 
     @Override

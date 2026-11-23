@@ -52,7 +52,6 @@ public class AndreaSubsystem extends SubsystemBase {
 
     @Override
     public void periodic() {
-
         nectarpidfController.setCoefficients(nectarCoefficients);
         nectarpidfController.setSetPoint(nectarTargetVelocity);
 
@@ -77,9 +76,6 @@ public class AndreaSubsystem extends SubsystemBase {
 
         PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterRpower", shooterPollenMotor.getPower());
         PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterLpower", shooterNectarMotor.getPower());
-
-
-
     }
 
     public void setNectarTargetVelocity(double nectarTargetVelocity) {
@@ -91,11 +87,11 @@ public class AndreaSubsystem extends SubsystemBase {
     }
 
     public double getNectarCurrentVelocity() {
-        return shooterNectarMotor.getVelocity();
+        return (shooterNectarMotor.getVelocity() / 28d) * 60;
     }
 
     public double getPollenCurrentVelocity() {
-        return shooterPollenMotor.getVelocity();
+        return (shooterPollenMotor.getVelocity() / 28d) * 60;
     }
 
 }
