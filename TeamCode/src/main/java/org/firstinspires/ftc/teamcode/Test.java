@@ -40,10 +40,10 @@ public class Test extends OpModeCommand {
 
         dani.getGamepadButton(GamepadKeys.Button.A)
                 .whileHeld(new IntakeInCmd(intakeSubsystem))
-                .whileHeld(new TransferInCmd(TransferSubsystem));
+                .whileHeld(new TransferInCmd(transferSubsystem));
 
         dani.getGamepadButton(GamepadKeys.Button.B)
-                .whileHeld(new TransferOutCmd(TransferSubsystem))
+                .whileHeld(new TransferOutCmd(transferSubsystem))
                 .whileHeld(new IntakeOutCmd(intakeSubsystem));
 
         dani.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
@@ -54,7 +54,7 @@ public class Test extends OpModeCommand {
 
         shooterShoot.whileActiveContinuous(new AndreaShootCmd(shooterSubsystem, pollenTargetVelocity, nectarTargetVelocity));
 
-        shooterLLShoot.whileActiveContinuous(new AndreaLLShootCmd(shooterSubsystem, llSubsystem, TransferSubsystem));
+        shooterLLShoot.whileActiveContinuous(new AndreaLLShootCmd(shooterSubsystem, llSubsystem));
     }
 
     @Override

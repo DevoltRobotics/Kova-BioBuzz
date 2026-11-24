@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.command.shooter;
 
+import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
@@ -10,12 +11,14 @@ public class AndreaShootCmd extends CommandBase {
     AndreaSubsystem subsystem;
     double pollenTargetVelocity;
     double nectarTargetVelcoity;
+    double errorPID;
+
+    ElapsedTime waitShoot = new ElapsedTime();
 
     public AndreaShootCmd(AndreaSubsystem subsystem, double pollenTargetVelocity, double nectarTargetVelocity) {
         this.subsystem = subsystem;
         this.pollenTargetVelocity = pollenTargetVelocity;
         this.nectarTargetVelcoity = nectarTargetVelocity;
-
         addRequirements(subsystem);
     }
 

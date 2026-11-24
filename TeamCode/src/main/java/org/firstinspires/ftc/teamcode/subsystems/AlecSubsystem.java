@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 //TRANSFER
@@ -13,12 +14,15 @@ public class AlecSubsystem extends SubsystemBase {
     DcMotor transfer;
     Servo parabolas;
 
+    public ElapsedTime esperaALil = new ElapsedTime();
+    ElapsedTime waitShoot = new ElapsedTime();
+
 
     public AlecSubsystem(HardwareMap hMap) {
         transfer = hMap.get(DcMotor.class, "transfer");
         parabolas = hMap.get(Servo.class, "paraB");
 
-        transfer.setDirection(DcMotorSimple.Direction.REVERSE);
+        parabolas.setDirection(Servo.Direction.REVERSE);
     }
 
     public void periodic() {
@@ -27,17 +31,30 @@ public class AlecSubsystem extends SubsystemBase {
 
     public void transferIn() {
         transfer.setPower(-0.6);
-        parabolas.setPosition(0.9); //close
+        parabolasClose();
     }
 
     public void transferOut() {
         transfer.setPower(1);
-        parabolas.setPosition(0.3); //open
+        parabolasOpen();
     }
 
     public void transferShoot() {
+        waitShoot.reset();
         transfer.setPower(-0.4);
-        parabolas.setPosition(0.3); //open
+        parabolasOpen();
+    }
+
+    public void parabolasOpen() {
+        parabolas.setPosition(1); //open
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addLine("ABIERTO");
+    }
+
+
+    public void parabolasClose() {
+        parabolas.setPosition(0.7); //open
+        PanelsTelemetry.INSTANCE.getFtcTelemetry().addLine("CERRADO");
+
     }
 
     public void transferOff() {

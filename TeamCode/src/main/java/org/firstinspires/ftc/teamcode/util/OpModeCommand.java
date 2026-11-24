@@ -12,7 +12,6 @@ import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LLSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.NiconiconiiSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.PedroSubsystem;
 
 import java.util.List;
 
@@ -20,7 +19,7 @@ public abstract class OpModeCommand extends OpMode {
 
     public NiconiconiiSubsystem intakeSubsystem;
     public AndreaSubsystem shooterSubsystem;
-    public AlecSubsystem TransferSubsystem;
+    public AlecSubsystem transferSubsystem;
     public LLSubsystem llSubsystem;
 
    // public PedroSubsystem pedroSubsystem;
@@ -52,7 +51,7 @@ public abstract class OpModeCommand extends OpMode {
              //   pedroSubsystem = new PedroSubsystem(hardwareMap),
                 intakeSubsystem = new NiconiconiiSubsystem(hardwareMap),
                 shooterSubsystem = new AndreaSubsystem(hardwareMap,llSubsystem),
-                TransferSubsystem = new AlecSubsystem(hardwareMap)
+                transferSubsystem = new AlecSubsystem(hardwareMap)
         );
 
         for(Subsystem subsystem : subsystems) {
