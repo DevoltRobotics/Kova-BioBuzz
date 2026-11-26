@@ -11,7 +11,6 @@ public class AndreaShootCmd extends CommandBase {
     AndreaSubsystem subsystem;
     double pollenTargetVelocity;
     double nectarTargetVelcoity;
-    double errorPID;
 
     ElapsedTime waitShoot = new ElapsedTime();
 
@@ -30,8 +29,7 @@ public class AndreaShootCmd extends CommandBase {
 
     @Override
     public void end(boolean interrupted) {
-        subsystem.setPollenTargetVelocity(0);
-        subsystem.setNectarTargetVelocity(0);
+        subsystem.constantVelcocity();
     }
 
 }

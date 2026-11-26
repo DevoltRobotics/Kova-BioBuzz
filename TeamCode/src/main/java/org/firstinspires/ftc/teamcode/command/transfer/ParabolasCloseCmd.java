@@ -20,4 +20,8 @@ public class ParabolasCloseCmd extends CommandBase {
         cancel();
     }
 
+    @Override
+    public boolean isFinished() {
+        return true;
+    }
 }

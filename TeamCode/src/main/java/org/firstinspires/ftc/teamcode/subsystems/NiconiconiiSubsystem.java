@@ -33,6 +33,10 @@ public class NiconiconiiSubsystem extends SubsystemBase {
         intake.setPower(-1);
     }
 
+    public void intakeShoot() {
+        intake.setPower(0.4);
+    }
+
     public void intakeStop() {
         intake.setPower(0);
     }

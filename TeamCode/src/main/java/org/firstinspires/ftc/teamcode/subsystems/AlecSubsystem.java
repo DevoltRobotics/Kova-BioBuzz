@@ -14,9 +14,6 @@ public class AlecSubsystem extends SubsystemBase {
     DcMotor transfer;
     Servo parabolas;
 
-    public ElapsedTime esperaALil = new ElapsedTime();
-    ElapsedTime waitShoot = new ElapsedTime();
-
 
     public AlecSubsystem(HardwareMap hMap) {
         transfer = hMap.get(DcMotor.class, "transfer");
@@ -40,14 +37,16 @@ public class AlecSubsystem extends SubsystemBase {
     }
 
     public void transferShoot() {
-        waitShoot.reset();
-        transfer.setPower(-0.4);
-        parabolasOpen();
+        transfer.setPower(-0.6);
     }
 
     public void parabolasOpen() {
         parabolas.setPosition(1); //open
         PanelsTelemetry.INSTANCE.getFtcTelemetry().addLine("ABIERTO");
+    }
+
+    public void transShootOut() {
+        transfer.setPower(-0.1);
     }
 
 

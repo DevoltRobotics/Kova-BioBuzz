@@ -7,14 +7,10 @@ import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
 public class AndreaConstantShootCmd extends CommandBase {
 
     AndreaSubsystem subsystem;
-    double pollenTargetVelocity;
-    double nectarTargetVelcoity;
 
     public AndreaConstantShootCmd(AndreaSubsystem subsystem) {
         this.subsystem = subsystem;
-
         addRequirements(subsystem);
-
     }
 
     @Override

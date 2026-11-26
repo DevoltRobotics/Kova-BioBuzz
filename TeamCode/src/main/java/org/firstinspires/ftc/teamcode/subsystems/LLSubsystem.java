@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.bylazar.telemetry.PanelsTelemetry;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
@@ -29,11 +30,12 @@ public class LLSubsystem extends SubsystemBase {
     @Override
     public void periodic() {
         result = limelight.getLatestResult();
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("tA", result.getTa());
     }
 
     public Double getTA() {
         if (result != null && result.isValid() && !result.getFiducialResults().isEmpty()) {
-            int id = result.getFiducialResults().get(0).getFiducialId();
+            return result.getTa();
         }
         return null;
     }

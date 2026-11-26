@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.seattlesolvers.solverslib.command.CommandScheduler;
+import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.button.Trigger;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
@@ -14,8 +16,11 @@ import org.firstinspires.ftc.teamcode.command.shooter.AndreaLLShootCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaLLShootParabolasCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaShootCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaShootParabolasCmd;
+import org.firstinspires.ftc.teamcode.command.transfer.ParabolasCloseCmd;
+import org.firstinspires.ftc.teamcode.command.transfer.ParabolasOpenCmd;
 import org.firstinspires.ftc.teamcode.command.transfer.TransferInCmd;
 import org.firstinspires.ftc.teamcode.command.transfer.TransferOutCmd;
+import org.firstinspires.ftc.teamcode.subsystems.PedroSubsystem;
 import org.firstinspires.ftc.teamcode.util.OpModeCommand;
 
 
@@ -30,8 +35,8 @@ public class KovaTeleOp extends OpModeCommand {
         super(alliance);
     }
 
-    public static double pollenTargetVelocity = 2600;
-    public static double nectarTargetVelocity = 2600;
+    public static double pollenTargetVelocity = 3200;
+    public static double nectarTargetVelocity = 3400;
 
     @Override
     public void initialize() {
@@ -41,6 +46,9 @@ public class KovaTeleOp extends OpModeCommand {
 
 
         shooterSubsystem.setDefaultCommand(new AndreaConstantShootCmd(shooterSubsystem));
+
+        pedroSubsystem.setDefaultCommand(pedroSubsystem.fieldCentricCmd(gamepad1));
+
         Trigger shooterLLShoot = new Trigger(() -> gamepad2.right_trigger > 0.3);
         Trigger shooterShoot = new Trigger(() -> gamepad2.left_trigger > 0.3);
 
@@ -60,9 +68,10 @@ public class KovaTeleOp extends OpModeCommand {
                 .whileHeld(new FlorGetOutCmd(intakeSubsystem));
 
 
-        shooterShoot.whileActiveContinuous(new AndreaShootParabolasCmd(shooterSubsystem, transferSubsystem, pollenTargetVelocity, nectarTargetVelocity));
 
-        shooterLLShoot.whileActiveContinuous(new AndreaLLShootParabolasCmd(shooterSubsystem, transferSubsystem, llSubsystem));
+        shooterShoot.whileActiveOnce(new InstantCommand(() -> new AndreaShootParabolasCmd(shooterSubsystem, transferSubsystem, intakeSubsystem, pollenTargetVelocity, nectarTargetVelocity).schedule()));
+
+        shooterLLShoot.whileActiveOnce(new AndreaLLShootParabolasCmd(shooterSubsystem, transferSubsystem, intakeSubsystem, llSubsystem));
 
     }
 }

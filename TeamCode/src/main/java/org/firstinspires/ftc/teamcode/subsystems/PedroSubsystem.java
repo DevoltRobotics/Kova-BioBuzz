@@ -4,6 +4,7 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.Command;
@@ -28,6 +29,10 @@ public class PedroSubsystem extends SubsystemBase {
         return new FieldCentricCmd(gamepad);
     }
 
+    public Command followPathCmd(Path path) {
+        return new FollowPathCmd(path);
+    }
+
     private class FieldCentricCmd extends CommandBase {
 
         Gamepad gamepad;
@@ -41,17 +46,38 @@ public class PedroSubsystem extends SubsystemBase {
         public void execute() {
             DrivePowers powers = ManualDrive.fieldCentric(
                     -gamepad.left_stick_y,
-                    gamepad.left_stick_x,
+                    -gamepad.left_stick_x,
                     gamepad.right_stick_x,
                     follower.pose().heading()
             );
             follower.manual(powers);
-            // relocalise button
             if (gamepad.startWasPressed()) {
                 Pose cornerPose = new Pose(10.5, 10.5, Math.toRadians(90));
-                // On the fly Pose creation, we dont recommend this for Autonomous. Only accepts radians for heading
                 follower.setPose(cornerPose); // overrides our pose
             }
+        }
+    }
+
+    private class FollowPathCmd extends CommandBase {
+        Path path;
+
+        FollowPathCmd(Path path) {
+            this.path = path;
+            addRequirements(PedroSubsystem.this);
+        }
+
+        @Override
+        public void initialize() {
+            follower.follow(path);
+        }
+
+        @Override
+        public void execute() {
+        }
+
+        @Override
+        public boolean isFinished() {
+            return follower.isBusy();
         }
     }
 

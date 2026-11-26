@@ -16,25 +16,23 @@ public class AndreaLLShootCmd extends CommandBase {
     static InterpLUT pollenLUT = new InterpLUT();
 
     static  {
-        nectarLUT.add(0, 1600);
-        nectarLUT.add(0.25, 1450);
-        nectarLUT.add(0.42, 1400);
-        nectarLUT.add(0.72, 1250);
-        nectarLUT.add(3.2, 1050);
-        nectarLUT.add(6, 1100);
+        nectarLUT.add(0.67, 3400);
+        nectarLUT.add(0.72, 3300);
+        nectarLUT.add(0.76, 3350);
+        nectarLUT.add(0.8, 3300);
+        nectarLUT.add(0.9, 3400);
 
         nectarLUT.createLUT();
 
 
-        pollenLUT.add(0, 1600);
-        pollenLUT.add(0.25, 1450);
-        pollenLUT.add(0.42, 1400);
-        pollenLUT.add(0.72, 1250);
-        pollenLUT.add(3.2, 1050);
-        pollenLUT.add(6, 1100);
+        pollenLUT.add(0.67, 3200);
+        pollenLUT.add(0.72, 3100);
+        pollenLUT.add(0.76, 3150);
+        pollenLUT.add(0.8, 3250);
+        pollenLUT.add(0.9, 3450);
 
         pollenLUT.createLUT();
-    }; //AHORITA AJUSTAR ESTA TABLAAA (tA imput, shooterVel output)
+    }
 
     public AndreaLLShootCmd(AndreaSubsystem subsystem, LLSubsystem llSubsystem) {
         this.subsystem = subsystem;
@@ -54,8 +52,7 @@ public class AndreaLLShootCmd extends CommandBase {
 
     @Override
     public void end(boolean interrupted) {
-        subsystem.setPollenTargetVelocity(0);
-        subsystem.setNectarTargetVelocity(0);
+        subsystem.constantVelcocity();
     }
 
 }
