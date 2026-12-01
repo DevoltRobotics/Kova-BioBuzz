@@ -53,7 +53,6 @@ public class AlecSubsystem extends SubsystemBase {
     public void parabolasClose() {
         parabolas.setPosition(0.7); //open
         PanelsTelemetry.INSTANCE.getFtcTelemetry().addLine("CERRADO");
-
     }
 
     public void transferOff() {

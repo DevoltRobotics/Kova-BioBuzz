@@ -1,16 +1,10 @@
 package org.firstinspires.ftc.teamcode.command.shooter;
 
-import com.bylazar.telemetry.PanelsTelemetry;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 
-import org.firstinspires.ftc.teamcode.command.intake.IntakeShootCmd;
-import org.firstinspires.ftc.teamcode.command.transfer.ParabolasCloseCmd;
-import org.firstinspires.ftc.teamcode.command.transfer.ParabolasOpenCmd;
-import org.firstinspires.ftc.teamcode.command.transfer.TransferInCmd;
-import org.firstinspires.ftc.teamcode.command.transfer.TransferShootCmd;
 import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.NiconiconiiSubsystem;
@@ -27,8 +21,7 @@ public class AndreaShootParabolasCmd extends ParallelCommandGroup {
                         new InstantCommand(() -> alecSubsystem.parabolasOpen()),
                         new InstantCommand(() -> alecSubsystem.transferShoot()),
                         new InstantCommand(() -> niconiconiiSubsystem.intakeShoot())
-
-                        )
+                )
         );
     }
 

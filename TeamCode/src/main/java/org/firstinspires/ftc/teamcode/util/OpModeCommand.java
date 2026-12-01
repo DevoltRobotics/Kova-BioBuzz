@@ -7,7 +7,6 @@ import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
-import org.firstinspires.ftc.teamcode.Alliance;
 import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LLSubsystem;
@@ -67,7 +66,7 @@ public abstract class OpModeCommand extends OpMode {
     @Override
     public final void loop() {
         CommandScheduler.getInstance().run();
-        PanelsTelemetry.INSTANCE.getTelemetry().update();
+       // PanelsTelemetry.INSTANCE.getTelemetry().update();
         run();
     }
 

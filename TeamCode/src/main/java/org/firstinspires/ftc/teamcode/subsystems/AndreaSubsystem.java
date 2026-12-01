@@ -28,7 +28,7 @@ public class AndreaSubsystem extends SubsystemBase {
 
     public static double nectarkV = 0.00028;
     public static double pollenkV = 0.00025;
-    public static PIDFCoefficients pollenCoefficients = new PIDFCoefficients(0.0014, 0, 0, 0);
+    public static PIDFCoefficients pollenCoefficients = new PIDFCoefficients(0.0019, 0, 0, 0);
     public static PIDFCoefficients nectarCoefficients = new PIDFCoefficients(0.0023, 0,0, 0);
 
 

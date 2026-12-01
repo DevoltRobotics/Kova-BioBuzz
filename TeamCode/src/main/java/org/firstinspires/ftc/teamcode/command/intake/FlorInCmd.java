@@ -19,8 +19,8 @@ public class FlorInCmd extends CommandBase {
     }
 
     @Override
-    public void end(boolean interrupted) {
-        subsystem.intakeStop();
+    public boolean isFinished() {
+        return true;
     }
 
 }
