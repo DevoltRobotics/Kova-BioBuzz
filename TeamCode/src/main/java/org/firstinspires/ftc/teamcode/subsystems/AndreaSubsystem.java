@@ -28,7 +28,7 @@ public class AndreaSubsystem extends SubsystemBase {
     double errorPIDNectar;
     double errorPIDPollen;
 
-    public static double nectarkV = 0.00028;
+    public static double nectarkV = 0.00023;
     public static double pollenkV = 0.00025;
     public static PIDFCoefficients pollenCoefficients = new PIDFCoefficients(0.0019, 0, 0, 0);
     public static PIDFCoefficients nectarCoefficients = new PIDFCoefficients(0.0023, 0,0, 0);
@@ -66,18 +66,18 @@ public class AndreaSubsystem extends SubsystemBase {
 
         errorPIDNectar = getNectarCurrentVelocity() - nectarTargetVelocity;
 
-        errorPIDPollen = pollenTargetVelocity - getPollenCurrentVelocity();
+        errorPIDPollen = getPollenCurrentVelocity() - pollenTargetVelocity;
 
         double pollenOutput = pollenpidfController.calculate(getPollenCurrentVelocity()) + (pollenkV * pollenTargetVelocity);
         double nectarOutput = nectarpidfController.calculate(getNectarCurrentVelocity()) + (nectarkV * nectarTargetVelocity);
 
-        if(getPollenCurrentVelocity() == 0) {
+        if(pollenTargetVelocity == 0) {
             shooterPollenMotor.setPower(0);
         } else {
             shooterPollenMotor.setPower(pollenOutput);
         }
 
-        if(getNectarCurrentVelocity() == 0) {
+        if(nectarTargetVelocity == 0) {
             shooterNectarMotor.setPower(0);
         } else {
             shooterNectarMotor.setPower(nectarOutput);

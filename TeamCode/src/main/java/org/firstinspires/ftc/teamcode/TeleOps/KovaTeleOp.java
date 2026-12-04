@@ -24,8 +24,8 @@ import org.firstinspires.ftc.teamcode.util.OpModeCommand;
 @Configurable
 public class KovaTeleOp extends OpModeCommand {
 
-    public GamepadEx Six;
-    public GamepadEx Seven;
+    public GamepadEx Ines;
+    public GamepadEx Dani;
 
     public KovaTeleOp(Alliance alliance) {
         super(alliance);
@@ -39,39 +39,39 @@ public class KovaTeleOp extends OpModeCommand {
     @Override
     public void initialize() {
 
-        Seven = new GamepadEx(gamepad2);
-        Six = new GamepadEx(gamepad1);
+        Dani = new GamepadEx(gamepad2);
+        Ines = new GamepadEx(gamepad1);
 
 
         shooterSubsystem.setDefaultCommand(new AndreaConstantShootCmd(shooterSubsystem));
 
         pedroSubsystem.setDefaultCommand(pedroSubsystem.fieldCentricCmd(gamepad1));
 
-        Trigger shooterLLShoot = new Trigger(() -> gamepad2.right_trigger > 0.3);
-        Trigger shooterShoot = new Trigger(() -> gamepad2.left_trigger > 0.3);
+        Trigger shooterAutoShoot = new Trigger(() -> gamepad2.right_trigger > 0.3);
+        Trigger shooterCharge = new Trigger(() -> gamepad2.left_trigger > 0.3);
 
 
-        Seven.getGamepadButton(GamepadKeys.Button.A)
+        Dani.getGamepadButton(GamepadKeys.Button.A)
                 .whileHeld(new IntakeInCmd(intakeSubsystem))
                 .whileHeld(new TransferInCmd(transferSubsystem));
 
-        Seven.getGamepadButton(GamepadKeys.Button.B)
+        Dani.getGamepadButton(GamepadKeys.Button.B)
                 .whileHeld(new TransferOutCmd(transferSubsystem))
                 .whileHeld(new IntakeOutCmd(intakeSubsystem));
 
-        Seven.getGamepadButton(GamepadKeys.Button.DPAD_UP)
+        Dani.getGamepadButton(GamepadKeys.Button.DPAD_UP)
                 .whileHeld(new AndreaShootParabolasCmd(shooterSubsystem, transferSubsystem, intakeSubsystem, pollenTargetVelocity, nectarTargetVelocity));
 
-        Six.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
+        Ines.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
                 .whileHeld(new FlorInCmd(intakeSubsystem));
-        Six.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
+        Ines.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
                 .whileHeld(new FlorGetOutCmd(intakeSubsystem));
 
 
 
-        shooterShoot.whileActiveOnce(new InstantCommand(() -> new AndreaShootParabolasCmd(shooterSubsystem, transferSubsystem, intakeSubsystem, pollenTargetVelocity, nectarTargetVelocity).schedule()));
+        shooterCharge.whileActiveOnce(new InstantCommand(() -> new AndreaShootCmd(shooterSubsystem, pollenTargetVelocity, nectarTargetVelocity).schedule()));
 
-        shooterLLShoot.whileActiveOnce(new AndreaLLShootParabolasCmd(shooterSubsystem, pedroSubsystem, transferSubsystem, intakeSubsystem, llSubsystem));
+        shooterAutoShoot.whileActiveOnce(new AndreaLLShootParabolasCmd(shooterSubsystem, pedroSubsystem, transferSubsystem, intakeSubsystem, llSubsystem));
 
     }
 }
