@@ -5,20 +5,19 @@ import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 
-import org.firstinspires.ftc.teamcode.command.transfer.ParabolasCloseCmd;
-import org.firstinspires.ftc.teamcode.command.transfer.ParabolasOpenCmd;
 import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LLSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.NiconiconiiSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.PedroSubsystem;
 
 public class AndreaLLShootParabolasCmd extends ParallelCommandGroup {
 
 
 
-    public AndreaLLShootParabolasCmd(AndreaSubsystem andreaSubsystem, AlecSubsystem alecSubsystem, NiconiconiiSubsystem niconiconiiSubsystem, LLSubsystem llSubsystem) {
+    public AndreaLLShootParabolasCmd(AndreaSubsystem andreaSubsystem, PedroSubsystem pedroSubsystem, AlecSubsystem alecSubsystem, NiconiconiiSubsystem niconiconiiSubsystem, LLSubsystem llSubsystem) {
         super(
-                new AndreaLLShootCmd(andreaSubsystem, llSubsystem),
+                new AndreaAutoShootCmd(andreaSubsystem, pedroSubsystem, llSubsystem),
 
                 new SequentialCommandGroup(
                         new InstantCommand(() -> alecSubsystem.parabolasClose()),

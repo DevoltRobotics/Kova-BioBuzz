@@ -22,22 +22,23 @@ public class AndreaSubsystem extends SubsystemBase {
     DcMotorEx shooterPollenMotor;
     private final LLSubsystem llSb;
 
+
+
+/*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
     double errorPIDNectar;
     double errorPIDPollen;
-
 
     public static double nectarkV = 0.00028;
     public static double pollenkV = 0.00025;
     public static PIDFCoefficients pollenCoefficients = new PIDFCoefficients(0.0019, 0, 0, 0);
     public static PIDFCoefficients nectarCoefficients = new PIDFCoefficients(0.0023, 0,0, 0);
 
-
     private PIDFController pollenpidfController = new PIDFController(pollenCoefficients);
     private PIDFController nectarpidfController = new PIDFController(nectarCoefficients);
 
     private double nectarTargetVelocity;
     private double pollenTargetVelocity;
-
+/*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
     public AndreaSubsystem(HardwareMap hMap, LLSubsystem llSb) {
         shooterNectarMotor = hMap.get(DcMotorEx.class, "shooter1");
@@ -55,6 +56,7 @@ public class AndreaSubsystem extends SubsystemBase {
 
     @Override
     public void periodic() {
+/*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
         nectarpidfController.setCoefficients(nectarCoefficients);
         nectarpidfController.setSetPoint(nectarTargetVelocity);
 
@@ -63,32 +65,41 @@ public class AndreaSubsystem extends SubsystemBase {
 
 
         errorPIDNectar = getNectarCurrentVelocity() - nectarTargetVelocity;
-        errorPIDPollen = pollenTargetVelocity - getPollenCurrentVelocity();
 
+        errorPIDPollen = pollenTargetVelocity - getPollenCurrentVelocity();
 
         double pollenOutput = pollenpidfController.calculate(getPollenCurrentVelocity()) + (pollenkV * pollenTargetVelocity);
         double nectarOutput = nectarpidfController.calculate(getNectarCurrentVelocity()) + (nectarkV * nectarTargetVelocity);
 
+        if(getPollenCurrentVelocity() == 0) {
+            shooterPollenMotor.setPower(0);
+        } else {
+            shooterPollenMotor.setPower(pollenOutput);
+        }
 
-        shooterNectarMotor.setPower(nectarOutput);
-        shooterPollenMotor.setPower(pollenOutput);
+        if(getNectarCurrentVelocity() == 0) {
+            shooterNectarMotor.setPower(0);
+        } else {
+            shooterNectarMotor.setPower(nectarOutput);
+        }
 
+/*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+                                                            /*TELEMETRY*\
+/*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
         PanelsTelemetry.INSTANCE.getTelemetry().addData("errorNectar", errorPIDNectar);
         PanelsTelemetry.INSTANCE.getTelemetry().addData("errorPollen", errorPIDPollen);
-
 
         PanelsTelemetry.INSTANCE.getTelemetry().addData("Nectar/TargetVelocity", nectarTargetVelocity);
         PanelsTelemetry.INSTANCE.getTelemetry().addData("Pollen/TargetVelocity", pollenTargetVelocity);
 
-
         PanelsTelemetry.INSTANCE.getTelemetry().addData("Nectar/CurrentVelocity", getNectarCurrentVelocity());
         PanelsTelemetry.INSTANCE.getTelemetry().addData("Pollen/CurrentVelocity", getPollenCurrentVelocity());
 
-
         PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterRpower", shooterPollenMotor.getPower());
         PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterLpower", shooterNectarMotor.getPower());
+/*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
     }
-
+/*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
     public void constantVelcocity() {
         nectarTargetVelocity = 1600;
         pollenTargetVelocity = 1600;
@@ -123,5 +134,6 @@ public class AndreaSubsystem extends SubsystemBase {
         nectarTargetVelocity = 0;
         pollenTargetVelocity = 0;
     }
+/*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 }

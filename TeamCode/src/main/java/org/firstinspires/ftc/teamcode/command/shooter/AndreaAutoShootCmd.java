@@ -3,17 +3,20 @@ package org.firstinspires.ftc.teamcode.command.shooter;
 import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.util.InterpLUT;
 
-import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LLSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.PedroSubsystem;
 
-public class AndreaLLShootCmd extends CommandBase {
+public class AndreaAutoShootCmd extends CommandBase {
 
     AndreaSubsystem subsystem;
+    PedroSubsystem pedroSubsystem;
     LLSubsystem llSubsystem;
 
     static InterpLUT nectarLUT = new InterpLUT();
     static InterpLUT pollenLUT = new InterpLUT();
+    static InterpLUT odoNectarLUT = new InterpLUT();
+    static InterpLUT odoPollenLUT = new InterpLUT();
 
     static  {
         nectarLUT.add(0.67, 3400);
@@ -32,12 +35,26 @@ public class AndreaLLShootCmd extends CommandBase {
         pollenLUT.add(0.9, 3450);
 
         pollenLUT.createLUT();
+
+        odoNectarLUT.add(0, 0);
+        odoNectarLUT.add(1, 1);
+
+        odoNectarLUT.createLUT();
+
+        odoPollenLUT.add(0, 0);
+        odoPollenLUT.add(1, 1);
+
+        odoPollenLUT.createLUT();
+
+        //!!!!!!!!!!!!!!!AJUSTAR LA TABLAAAAAA!!!!!!!!!!
+
+
     }
 
-    public AndreaLLShootCmd(AndreaSubsystem subsystem, LLSubsystem llSubsystem) {
+    public AndreaAutoShootCmd(AndreaSubsystem subsystem, PedroSubsystem pedroSubsystem, LLSubsystem llSubsystem) {
         this.subsystem = subsystem;
+        this.pedroSubsystem = pedroSubsystem;
         this.llSubsystem = llSubsystem;
-
 
         addRequirements(subsystem);
     }
@@ -47,6 +64,9 @@ public class AndreaLLShootCmd extends CommandBase {
         if (llSubsystem.getTA() != null) {
             subsystem.setPollenTargetVelocity(pollenLUT.get(llSubsystem.getTA()));
             subsystem.setNectarTargetVelocity(nectarLUT.get(llSubsystem.getTA()));
+        } else {
+            subsystem.setPollenTargetVelocity(odoPollenLUT.get(pedroSubsystem.getDistanceToGoal()));
+            subsystem.setNectarTargetVelocity(odoNectarLUT.get(pedroSubsystem.getDistanceToGoal()));
         }
     }
 

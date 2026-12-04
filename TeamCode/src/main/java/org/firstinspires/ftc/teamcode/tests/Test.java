@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.tests;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.command.intake.FlorGetOutCmd;
 import org.firstinspires.ftc.teamcode.command.intake.FlorInCmd;
 import org.firstinspires.ftc.teamcode.command.intake.IntakeInCmd;
 import org.firstinspires.ftc.teamcode.command.intake.IntakeOutCmd;
-import org.firstinspires.ftc.teamcode.command.shooter.AndreaLLShootCmd;
+import org.firstinspires.ftc.teamcode.command.shooter.AndreaAutoShootCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaShootCmd;
 import org.firstinspires.ftc.teamcode.command.transfer.TransferInCmd;
 import org.firstinspires.ftc.teamcode.command.transfer.TransferOutCmd;
@@ -55,7 +55,7 @@ public class Test extends OpModeCommand {
 
         shooterShoot.whileActiveContinuous(new AndreaShootCmd(shooterSubsystem, pollenTargetVelocity, nectarTargetVelocity));
 
-        shooterLLShoot.whileActiveContinuous(new AndreaLLShootCmd(shooterSubsystem, llSubsystem));
+        shooterLLShoot.whileActiveContinuous(new AndreaAutoShootCmd(shooterSubsystem, pedroSubsystem, llSubsystem));
     }
 
     @Override
