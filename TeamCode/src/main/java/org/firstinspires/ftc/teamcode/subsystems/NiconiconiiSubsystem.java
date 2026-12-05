@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.subsystems;
+import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -10,6 +11,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 
 //INTAKE
+@Configurable
 public class NiconiconiiSubsystem extends SubsystemBase {
 
     DcMotor intake;
@@ -18,6 +20,9 @@ public class NiconiconiiSubsystem extends SubsystemBase {
     ElapsedTime ballTimer;
 
     //DistanceSensor laser;
+
+    public static double florIn = 0;
+    public static double florGetOut = 0.98;
 
     double howManyBalls;
 
@@ -45,11 +50,11 @@ public class NiconiconiiSubsystem extends SubsystemBase {
     }
 
     public void florIn() {
-        flor.setPosition(1);
+        flor.setPosition(florIn);
     }//HAY QUE AJUSTAR LAS POSICIONES DE LA FLOOOORRRR
 
     public void florGetOut() {
-        flor.setPosition(0.35);
+        flor.setPosition(florGetOut);
     }
 
     public void intakeOut() {

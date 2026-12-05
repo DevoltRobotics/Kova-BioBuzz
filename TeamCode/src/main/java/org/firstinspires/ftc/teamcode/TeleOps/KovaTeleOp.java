@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.command.intake.FlorGetOutCmd;
 import org.firstinspires.ftc.teamcode.command.intake.FlorInCmd;
 import org.firstinspires.ftc.teamcode.command.intake.IntakeInCmd;
 import org.firstinspires.ftc.teamcode.command.intake.IntakeOutCmd;
+import org.firstinspires.ftc.teamcode.command.shooter.AndreaChargeShootCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaConstantShootCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaLLShootParabolasCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaShootCmd;
@@ -33,8 +34,8 @@ public class KovaTeleOp extends OpModeCommand {
 
 
     //AJUSTAR VELOCIDAD INICIAL PARA LOS DOS!!!!
-    public static double pollenTargetVelocity = 3400;
-    public static double nectarTargetVelocity = 3400;
+    public static double pollenTargetVelocity = 3200;
+    public static double nectarTargetVelocity = 3250;
 
     @Override
     public void initialize() {
@@ -69,7 +70,7 @@ public class KovaTeleOp extends OpModeCommand {
 
 
 
-        shooterCharge.whileActiveOnce(new InstantCommand(() -> new AndreaShootCmd(shooterSubsystem, pollenTargetVelocity, nectarTargetVelocity).schedule()));
+        shooterCharge.whileActiveOnce((new AndreaChargeShootCmd(shooterSubsystem, transferSubsystem, pollenTargetVelocity, nectarTargetVelocity)));
 
         shooterAutoShoot.whileActiveOnce(new AndreaLLShootParabolasCmd(shooterSubsystem, pedroSubsystem, transferSubsystem, intakeSubsystem, llSubsystem));
 
