@@ -32,6 +32,8 @@ public class NiconiconiiSubsystem extends SubsystemBase {
         intake = hMap.get(DcMotor.class, "intake");
         flor = hMap.get(Servo.class, "flor");
         //laser = hMap.get(DistanceSensor.class, "laser");
+
+        florGetOut();
     }
 
     public void intakeIn() {
@@ -62,7 +64,7 @@ public class NiconiconiiSubsystem extends SubsystemBase {
     }
 
     public void intakeShoot() {
-        intake.setPower(0.4);
+        intake.setPower(0.8);
     }
 
     public void intakeStop() {

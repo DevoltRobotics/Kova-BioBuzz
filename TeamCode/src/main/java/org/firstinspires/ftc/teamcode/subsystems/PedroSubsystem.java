@@ -18,7 +18,6 @@ import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDFController;
-import com.seattlesolvers.solverslib.geometry.Translation2d;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -40,6 +39,7 @@ public class PedroSubsystem extends SubsystemBase {
     FieldManager field = PanelsField.INSTANCE.getField();
     Style robotStyle = new Style("", "#3F31B5",0.75);
     Style goalStyle = new Style("", "#FFEE8C",0.75);
+    Style pathStyle = new Style("", "#DB91EF",0.75);
 
     LLSubsystem llSubsystem;
 
@@ -78,7 +78,6 @@ public class PedroSubsystem extends SubsystemBase {
         targetAngle = Math.atan2(dy, dx);
         distance = Math.hypot(dx, dy);
 
-
         field.setStyle(robotStyle);
         field.moveCursor(robotpos.x(), robotpos.y());
         field.circle(9);
@@ -90,6 +89,18 @@ public class PedroSubsystem extends SubsystemBase {
 
         field.moveCursor(hivepos.x(), hivepos.y());
         field.circle(4);
+
+        if(follower.currentPath() != null) {
+            Pose targetPose = follower.currentPath().endPose();
+
+            field.setStyle(pathStyle);
+
+            field.moveCursor(targetPose.x(), targetPose.y());
+            field.line(targetPose.x() + 9 * Math.cos(targetPose.heading()), targetPose.y() + 9 * Math.sin(targetPose.heading()));
+
+            field.moveCursor(targetPose.x(), targetPose.y());
+            field.circle(9);
+        }
 
         field.update();
 
@@ -109,6 +120,10 @@ public class PedroSubsystem extends SubsystemBase {
 
     public Command followPathCmd(Path path) {
         return new FollowPathCmd(path);
+    }
+
+    public Command setPoseCmd(Pose pose) {
+        return new SetPoseCmd(pose);
     }
 
     public Command manualTimeCmd(double forward, double strafe, double turn, double timeSeconds) {
@@ -132,11 +147,11 @@ public class PedroSubsystem extends SubsystemBase {
             double turbo = 1;
 
             if (gamepad.left_trigger > 0.3) {
-                turbo = 0.6;
+                turbo = 0.4;
             }
 
             double allianceAngle;
-            if(alliance == Alliance.RED) {
+            if (alliance == Alliance.RED) {
                 allianceAngle = AngleUnit.normalizeRadians(follower.pose().heading() + Math.toRadians(180));
             } else {
                 allianceAngle = AngleUnit.normalizeRadians(follower.pose().heading() - Math.toRadians(180));
@@ -152,7 +167,7 @@ public class PedroSubsystem extends SubsystemBase {
                 );
 
                 double turnPower = turnToGoalController.calculate(-angleError);
-                if(Math.abs(angleError) < Math.toRadians(5)) {
+                if (Math.abs(angleError) < Math.toRadians(5)) {
                     turnPower = 0;
                 }
 
@@ -196,13 +211,36 @@ public class PedroSubsystem extends SubsystemBase {
             }
 
             if (gamepad.dpad_up) {
-                if(alliance == Alliance.RED) {
+                if (alliance == Alliance.RED) {
                     follower.setPose(new Pose(12, 12, 0));
                 } else {
                     follower.setPose(new Pose(132, 130, Math.toRadians(180)));
                 }
                 PanelsTelemetry.INSTANCE.getTelemetry().addData("FieldCentricCmd", "Resetting heading to 0");
             }
+        }
+    }
+
+    private class SetPoseCmd extends CommandBase {
+        Pose pose;
+
+        SetPoseCmd(Pose pose) {
+            this.pose = pose;
+            addRequirements(PedroSubsystem.this);
+        }
+
+        @Override
+        public void initialize() {
+            follower.setPose(pose);
+        }
+
+        @Override
+        public void execute() {
+        }
+
+        @Override
+        public boolean isFinished() {
+            return true;
         }
     }
 
@@ -213,6 +251,9 @@ public class PedroSubsystem extends SubsystemBase {
             this.path = path;
             addRequirements(PedroSubsystem.this);
         }
+
+
+
 
         @Override
         public void initialize() {

@@ -17,8 +17,7 @@ public class AndreaShootParabolasCmd extends ParallelCommandGroup {
 
                 new SequentialCommandGroup(
                         new InstantCommand(() -> alecSubsystem.parabolasClose()),
-                        new WaitUntilCommand(() -> Math.abs(andreaSubsystem.getNectarError()) < 60 && Math.abs(andreaSubsystem.getPollenError()) < 60),
-                        new InstantCommand(() -> alecSubsystem.transShootOut()),
+                        new WaitUntilCommand(() -> Math.abs(andreaSubsystem.getNectarError()) < 100 && Math.abs(andreaSubsystem.getPollenError()) < 100),
                         new InstantCommand(() -> alecSubsystem.parabolasOpen()),
                         new InstantCommand(() -> alecSubsystem.transferShoot()),
                         new InstantCommand(() -> niconiconiiSubsystem.intakeShoot())

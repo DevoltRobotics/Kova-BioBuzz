@@ -37,7 +37,7 @@ public class AlecSubsystem extends SubsystemBase {
     }
 
     public void transferShoot() {
-        transfer.setPower(-0.6);
+        transfer.setPower(-1);
     }
 
     public void parabolasOpen() {

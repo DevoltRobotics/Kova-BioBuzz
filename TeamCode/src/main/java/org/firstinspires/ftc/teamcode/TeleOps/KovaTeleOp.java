@@ -34,8 +34,8 @@ public class KovaTeleOp extends OpModeCommand {
 
 
     //AJUSTAR VELOCIDAD INICIAL PARA LOS DOS!!!!
-    public static double pollenTargetVelocity = 3200;
-    public static double nectarTargetVelocity = 3250;
+    public static double pollenTargetVelocity = 3050;
+    public static double nectarTargetVelocity = 3200;
 
     @Override
     public void initialize() {
@@ -65,8 +65,15 @@ public class KovaTeleOp extends OpModeCommand {
 
         Ines.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
                 .whileHeld(new FlorInCmd(intakeSubsystem));
+
         Ines.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
                 .whileHeld(new FlorGetOutCmd(intakeSubsystem));
+
+        Ines.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
+                .whileHeld(new TransferInCmd(transferSubsystem));
+
+        Ines.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
+                .whileHeld(new TransferOutCmd(transferSubsystem));
 
 
 

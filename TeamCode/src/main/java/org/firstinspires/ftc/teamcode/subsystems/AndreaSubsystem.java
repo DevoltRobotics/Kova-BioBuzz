@@ -1,19 +1,14 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.bylazar.configurables.annotations.Configurable;
-import com.bylazar.panels.Panels;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
-import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDFController;
-import com.seattlesolvers.solverslib.util.InterpLUT;
-
-import org.firstinspires.ftc.teamcode.subsystems.LLSubsystem;
 
 @Configurable
 public class AndreaSubsystem extends SubsystemBase {
@@ -28,13 +23,13 @@ public class AndreaSubsystem extends SubsystemBase {
     double errorPIDNectar;
     double errorPIDPollen;
 
-    public static double nectarkV = 0.00023;
+    public static double nectarkV = 0.00038;
     public static double pollenkV = 0.00025;
     public static PIDFCoefficients pollenCoefficients = new PIDFCoefficients(0.0019, 0, 0, 0);
-    public static PIDFCoefficients nectarCoefficients = new PIDFCoefficients(0.0023, 0,0, 0);
+    public static PIDFCoefficients nectarCoefficients = new PIDFCoefficients(0.003, 0,0, 0);
 
-    private PIDFController pollenpidfController = new PIDFController(pollenCoefficients);
-    private PIDFController nectarpidfController = new PIDFController(nectarCoefficients);
+    private PIDFController pollenPIDFController = new PIDFController(pollenCoefficients);
+    private PIDFController nectarPIDFController = new PIDFController(nectarCoefficients);
 
     private double nectarTargetVelocity;
     private double pollenTargetVelocity;
@@ -44,8 +39,8 @@ public class AndreaSubsystem extends SubsystemBase {
         shooterNectarMotor = hMap.get(DcMotorEx.class, "shooter1");
         shooterPollenMotor = hMap.get(DcMotorEx.class, "shooter2");
 
-        shooterPollenMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        shooterNectarMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        shooterPollenMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        shooterNectarMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         shooterNectarMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
@@ -57,19 +52,22 @@ public class AndreaSubsystem extends SubsystemBase {
     @Override
     public void periodic() {
 /*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-        nectarpidfController.setCoefficients(nectarCoefficients);
-        nectarpidfController.setSetPoint(nectarTargetVelocity);
+        nectarPIDFController.setCoefficients(nectarCoefficients);
+        nectarPIDFController.setSetPoint(nectarTargetVelocity);
 
-        pollenpidfController.setCoefficients(pollenCoefficients);
-        pollenpidfController.setSetPoint(pollenTargetVelocity);
+        pollenPIDFController.setCoefficients(pollenCoefficients);
+        pollenPIDFController.setSetPoint(pollenTargetVelocity);
 
 
         errorPIDNectar = getNectarCurrentVelocity() - nectarTargetVelocity;
 
         errorPIDPollen = getPollenCurrentVelocity() - pollenTargetVelocity;
 
-        double pollenOutput = pollenpidfController.calculate(getPollenCurrentVelocity()) + (pollenkV * pollenTargetVelocity);
-        double nectarOutput = nectarpidfController.calculate(getNectarCurrentVelocity()) + (nectarkV * nectarTargetVelocity);
+        double pollenOutput = pollenPIDFController.calculate(getPollenCurrentVelocity()) + (pollenkV * pollenTargetVelocity);
+        double nectarOutput = nectarPIDFController.calculate(getNectarCurrentVelocity()) + (nectarkV * nectarTargetVelocity);
+
+        double pollenReference = pollenkV * pollenTargetVelocity;
+        double nectarReference = nectarkV * nectarTargetVelocity;
 
         if(pollenTargetVelocity == 0) {
             shooterPollenMotor.setPower(0);
@@ -95,8 +93,11 @@ public class AndreaSubsystem extends SubsystemBase {
         PanelsTelemetry.INSTANCE.getTelemetry().addData("Nectar/CurrentVelocity", getNectarCurrentVelocity());
         PanelsTelemetry.INSTANCE.getTelemetry().addData("Pollen/CurrentVelocity", getPollenCurrentVelocity());
 
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterRpower", shooterPollenMotor.getPower());
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterLpower", shooterNectarMotor.getPower());
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterPollenPowerPID", shooterPollenMotor.getPower());
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterNectarPowerPID", shooterNectarMotor.getPower());
+
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterPollenPower", pollenReference);
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterNectarPower", nectarReference);
 /*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
     }
 /*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */

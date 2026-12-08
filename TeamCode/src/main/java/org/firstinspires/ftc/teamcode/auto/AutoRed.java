@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.command.shooter.AndreaShootParabolasCmd;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.OpModeCommand;
 
-@Autonomous(name = "Auto Red", preselectTeleOp = "Red TeleOp")
+@Autonomous(name = "Auto Red pa", preselectTeleOp = "Red TeleOp")
 public class AutoRed extends OpModeCommand {
 
     private Command autoCommand;
