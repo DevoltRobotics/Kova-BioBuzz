@@ -19,30 +19,40 @@ public class AndreaAutoShootCmd extends CommandBase {
     static InterpLUT odoPollenLUT = new InterpLUT();
 
     static  {
-        nectarLUT.add(0.67, 3400);
+
+        nectarLUT.add(0.67, 3250);
         nectarLUT.add(0.72, 3300);
-        nectarLUT.add(0.76, 3350);
-        nectarLUT.add(0.8, 3300);
-        nectarLUT.add(0.9, 3400);
+        nectarLUT.add(0.75, 3200);
+        nectarLUT.add(0.82, 3250);
+        nectarLUT.add(0.9, 3250);
 
         nectarLUT.createLUT();
 
-
-        pollenLUT.add(0.67, 3200);
-        pollenLUT.add(0.72, 3100);
-        pollenLUT.add(0.76, 3150);
-        pollenLUT.add(0.8, 3250);
-        pollenLUT.add(0.9, 3450);
+        pollenLUT.add(0.67, 3050);
+        pollenLUT.add(0.72, 3050);
+        pollenLUT.add(0.75, 3050);
+        pollenLUT.add(0.82, 3130);
+        pollenLUT.add(0.9, 3400);
 
         pollenLUT.createLUT();
 
-        odoNectarLUT.add(0, 0);
-        odoNectarLUT.add(1, 1);
+/*-----------------------------------------------------*/
+
+
+        odoNectarLUT.add(36, 3250);
+        odoNectarLUT.add(40, 3250);
+        odoNectarLUT.add(44, 3200);
+        odoNectarLUT.add(46, 3300);
+        odoNectarLUT.add(50, 3250);
 
         odoNectarLUT.createLUT();
 
-        odoPollenLUT.add(0, 0);
-        odoPollenLUT.add(1, 1);
+        odoPollenLUT.add(36, 3400);
+        odoPollenLUT.add(40, 3130);
+        odoPollenLUT.add(44, 3050);
+        odoPollenLUT.add(46, 3050);
+        odoPollenLUT.add(50, 3050);
+
 
         odoPollenLUT.createLUT();
 

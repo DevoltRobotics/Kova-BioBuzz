@@ -20,6 +20,9 @@ import org.firstinspires.ftc.teamcode.command.intake.IntakeInCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaChargeShootCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaConstantShootCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaShootParabolasCmd;
+import org.firstinspires.ftc.teamcode.command.transfer.ParabolasCloseCmd;
+import org.firstinspires.ftc.teamcode.command.transfer.TransferInCmd;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.OpModeCommand;
 
@@ -49,58 +52,92 @@ public class AutoRedGood extends OpModeCommand {
                 //hola primer disparo se supone
 
                 new ParallelDeadlineGroup(
-                        pedroSubsystem.followPathCmd(moveToFlower1()).withTimeout(4000),
+                        pedroSubsystem.followPathCmd(moveToFlower1()).withTimeout(4500),
+                        new ParabolasCloseCmd(transferSubsystem),
                         new FlorInCmd(intakeSubsystem)
                 ),
 
-                new ParallelDeadlineGroup(
+                new ParallelRaceGroup(
+                        new WaitCommand(2000),
                         pedroSubsystem.followPathCmd(firstGrabFlower()).withTimeout(2000),
+                        new TransferInCmd(transferSubsystem),
                         new IntakeInCmd(intakeSubsystem)
                 ),
 
-                pedroSubsystem.followPathCmd(backALilFlower()),
-
-
                 new ParallelDeadlineGroup(
+                        pedroSubsystem.followPathCmd(backALilFlower()).withTimeout(2000),
+                        new TransferInCmd(transferSubsystem),
+                        new IntakeInCmd(intakeSubsystem)
+                ),
+
+                new ParallelRaceGroup(
+                        new WaitCommand(2000),
                         pedroSubsystem.followPathCmd(secondGrabFlower()).withTimeout(2000),
+                        new TransferInCmd(transferSubsystem),
                         new IntakeInCmd(intakeSubsystem)
-                ).withTimeout(1000),
-
-
-                new ParallelDeadlineGroup(
-                        pedroSubsystem.followPathCmd(checkShoot()).withTimeout(5000),
-                        new SequentialCommandGroup(
-                                new WaitCommand(500),
-                                new FlorGetOutCmd(intakeSubsystem))
                 ),
 
-                pedroSubsystem.followPathCmd(elseShoot()),
+                new ParallelDeadlineGroup(
+                        pedroSubsystem.followPathCmd(goBack()),
+                        new FlorGetOutCmd(intakeSubsystem)
+                ),
 
                 new ParallelDeadlineGroup(
-                        new AndreaShootParabolasCmd(
-                                shooterSubsystem, transferSubsystem, intakeSubsystem, 3100, 3250).withTimeout(4000),
-                        new FlorInCmd(intakeSubsystem)
+                        pedroSubsystem.followPathCmd(elseShoot()).withTimeout(6000),
+                        new TransferInCmd(transferSubsystem),
+                        new IntakeInCmd(intakeSubsystem)
                 ),
+
+
+                new AndreaShootParabolasCmd(
+                        shooterSubsystem, transferSubsystem, intakeSubsystem, 3150, 3250)
+                        .withTimeout(4500),
 
                 new ParallelDeadlineGroup(
                         pedroSubsystem.followPathCmd(goToFlower2()).withTimeout(2000),
+                        new FlorInCmd(intakeSubsystem)
+                ),
+
+                new ParallelDeadlineGroup(
+                        pedroSubsystem.followPathCmd(grabPollenFlower()).withTimeout(2000),
+                        new SequentialCommandGroup(
+                                new ParabolasCloseCmd(transferSubsystem),
+                                new ParallelCommandGroup(
+                                        new TransferInCmd(transferSubsystem),
+                                        new IntakeInCmd(intakeSubsystem)))
+                ),
+
+                new ParallelDeadlineGroup(
+                        pedroSubsystem.followPathCmd(backALilFlower2()).withTimeout(2000),
+                        new TransferInCmd(transferSubsystem),
                         new IntakeInCmd(intakeSubsystem)
                 ),
 
-                pedroSubsystem.followPathCmd(backALilFlower2()),
 
                 new ParallelRaceGroup(
                         pedroSubsystem.followPathCmd(grabFlower()).withTimeout(2000),
+                        new TransferInCmd(transferSubsystem),
                         new IntakeInCmd(intakeSubsystem),
                         new WaitCommand(2000)
                 ),
+
+                new ParallelDeadlineGroup(
+                        pedroSubsystem.followPathCmd(goBack2()).withTimeout(1500),
+                        new SequentialCommandGroup(
+                                new FlorGetOutCmd(intakeSubsystem),
+                                new ParallelCommandGroup(
+                                        new IntakeInCmd(intakeSubsystem),
+                                        new TransferInCmd(transferSubsystem)))
+
+                ),
+
                 new ParallelDeadlineGroup(
                         new AndreaShootParabolasCmd(
-                                shooterSubsystem, transferSubsystem, intakeSubsystem, 3100, 3250
-                        ).withTimeout(4000),
+                                shooterSubsystem, transferSubsystem, intakeSubsystem, 3150, 3250
+                        ).withTimeout(4500),
                         new SequentialCommandGroup(
                                 pedroSubsystem.followPathCmd(shootFlower()),
-                                new FlorGetOutCmd(intakeSubsystem)
+                                new WaitCommand(1000)
                         )
 
                 ),
@@ -117,28 +154,61 @@ public class AutoRedGood extends OpModeCommand {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(56, 9, 270);//done
-    private final Pose moveToFlower1 = poseFactory.of(16, 46.5, 180);//done
+
+    private final Pose moveToFlower1 = poseFactory.of(16.5, 46.5, 180);//done
+
     private final Pose moveToFlower1Control1 = poseFactory.of(48.8226, 47.0839, 0);//done
+
     private final Pose firstGrabFlowerStart = poseFactory.of(20, 46.5, 180);//done
-    private final Pose firstGrabFlower = poseFactory.of(18, 46.5, 180);//done
-    private final Pose backALilFlowerStart = poseFactory.of(10, 46.5, 180);//done
+
+    private final Pose firstGrabFlower = poseFactory.of(16.5, 46.5, 180);//done
+
+    private final Pose backALilFlowerStart = poseFactory.of(16.5, 46.5, 180);//done
+
     private final Pose backALilFlower = poseFactory.of(22, 46.5, 180);//done
+
     private final Pose secondGrabFlowerStart = poseFactory.of(22, 46.5, 180);//done
-    private final Pose secondGrabFlower = poseFactory.of(18, 46.5, 180);//done
-    private final Pose checkShootStart = poseFactory.of(18, 46.5, 180);//done
-    private final Pose checkShoot = poseFactory.of(56, 9, 270);//done
-    private final Pose elseShootStart = poseFactory.of(56, 9, 270);//done
-    private final Pose elseShoot = poseFactory.of(57, 118, 90);//done
-    private final Pose elseShootControl1 = poseFactory.of(0, 80.0717, 0);//done
-    private final Pose goToFlower2Start = poseFactory.of(57, 118, 90);//done
-    private final Pose goToFlower2 = poseFactory.of(52, 128, 90);//done
-    private final Pose backALilFlower2Start = poseFactory.of(52, 128, 90);//done
+
+    private final Pose secondGrabFlower = poseFactory.of(16.5, 46.5, 180);//done
+
+    private final Pose goBackStart = poseFactory.of(16.5, 46.5, 180);
+
+    private final Pose goBack = poseFactory.of(25, 46.5, 180);
+
+    private final Pose elseShootStart = poseFactory.of(25, 9, 270);//done
+
+    private final Pose elseShoot = poseFactory.of(64, 130, 90);//done
+
+    private final Pose elseShootControl1 = poseFactory.of(16.4, 87.24, 0);//done
+
+    private final Pose goToFlower2Start = poseFactory.of(64, 130, 90);
+
+    private final Pose goToFlower2 = poseFactory.of(47, 117, 90);
+
+    private final Pose grabPollenFlowerStart = poseFactory.of(47, 117, 90);
+
+    private final Pose grabPollenFlower = poseFactory.of(52, 123, 90);
+
+    private final Pose backALilFlower2Start = poseFactory.of(47, 123, 90);//done
+
     private final Pose backALilFlower2 = poseFactory.of(52, 123, 90);//done
+
     private final Pose grabFlowerStart = poseFactory.of(52, 123, 90);//done
-    private final Pose grabFlower = poseFactory.of(52, 127, 90);
-    private final Pose shootFlowerStart = poseFactory.of(52, 127, 90);
-    private final Pose shootFlower = poseFactory.of(57, 118, 90);
-    private final Pose parkStart = poseFactory.of(57, 118, 90);
+
+    private final Pose grabFlower = poseFactory.of(52, 130, 90);
+
+    private final Pose goBack2Start = poseFactory.of(52, 130, 90);
+
+    private final Pose goBack2Control1 = poseFactory.of(42, 125, 0);
+
+    private final Pose goBack2 = poseFactory.of(47, 120, 90);
+
+    private final Pose shootFlowerStart = poseFactory.of(47, 120, 90);
+
+    private final Pose shootFlower = poseFactory.of(61, 130, 90);
+
+    private final Pose parkStart = poseFactory.of(61, 130, 90);
+
     private final Pose park = poseFactory.of(18, 118, 90);
 
     public Path moveToFlower1() {
@@ -146,19 +216,22 @@ public class AutoRedGood extends OpModeCommand {
     }
 
     public Path firstGrabFlower() {
-        return Paths.line(firstGrabFlowerStart, firstGrabFlower).linear(firstGrabFlowerStart, firstGrabFlower);
+        return Paths.line(firstGrabFlowerStart, firstGrabFlower).linear(firstGrabFlowerStart, firstGrabFlower)
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.5));
     }
 
     public Path backALilFlower() {
-        return Paths.line(backALilFlowerStart, backALilFlower).linear(backALilFlowerStart, backALilFlower);
+        return Paths.line(backALilFlowerStart, backALilFlower).linear(backALilFlowerStart, backALilFlower)
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.5));
     }
 
     public Path secondGrabFlower() {
-        return Paths.line(secondGrabFlowerStart, secondGrabFlower).linear(secondGrabFlowerStart, secondGrabFlower);
+        return Paths.line(secondGrabFlowerStart, secondGrabFlower).linear(secondGrabFlowerStart, secondGrabFlower)
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.5));
     }
 
-    public Path checkShoot() {
-        return Paths.line(checkShootStart, checkShoot).linear(checkShootStart, checkShoot);
+    public Path goBack() {
+        return Paths.line(goBackStart, goBack).linear(goBackStart, goBack);
     }
 
     public Path elseShoot() {
@@ -169,12 +242,22 @@ public class AutoRedGood extends OpModeCommand {
         return Paths.line(goToFlower2Start, goToFlower2).linear(goToFlower2Start, goToFlower2);
     }
 
+    public Path grabPollenFlower() {
+        return Paths.line(grabPollenFlowerStart, grabPollenFlower).linear(grabPollenFlowerStart, grabPollenFlower);
+    }
+
     public Path backALilFlower2() {
-        return Paths.line(backALilFlower2Start, backALilFlower2).linear(backALilFlower2Start, backALilFlower2);
+        return Paths.line(backALilFlower2Start, backALilFlower2).linear(backALilFlower2Start, backALilFlower2)
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.5));
     }
 
     public Path grabFlower() {
-        return Paths.line(grabFlowerStart, grabFlower).linear(grabFlowerStart, grabFlower);
+        return Paths.line(grabFlowerStart, grabFlower).linear(grabFlowerStart, grabFlower)
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.5));
+    }
+
+    public Path goBack2() {
+        return Paths.curve(goBack2Start, goBack2Control1, goBack2).linear(goBack2Start, goBack2);
     }
 
     public Path shootFlower() {

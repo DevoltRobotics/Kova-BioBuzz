@@ -212,7 +212,7 @@ public class PedroSubsystem extends SubsystemBase {
 
             if (gamepad.dpad_up) {
                 if (alliance == Alliance.RED) {
-                    follower.setPose(new Pose(12, 12, 0));
+                    follower.setPose(new Pose(12, 12, Math.toRadians(180)));
                 } else {
                     follower.setPose(new Pose(132, 130, Math.toRadians(180)));
                 }
