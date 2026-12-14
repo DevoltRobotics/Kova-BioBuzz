@@ -30,6 +30,9 @@ public class PedroSubsystem extends SubsystemBase {
 
     public static PIDFCoefficients turnToGoalCoeffs = new PIDFCoefficients(0.5, 0, 0, 0);
 
+
+    public static Pose lastPose;
+
     Pose hivepos;
 
     Alliance alliance;
@@ -43,7 +46,6 @@ public class PedroSubsystem extends SubsystemBase {
 
     LLSubsystem llSubsystem;
 
-
     public PedroSubsystem(HardwareMap hardwareMap, LLSubsystem llSubsystem, Alliance alliance) {
         this.follower = Constants.create(hardwareMap);
         this.llSubsystem = llSubsystem;
@@ -55,6 +57,8 @@ public class PedroSubsystem extends SubsystemBase {
     @Override
     public void periodic() {
         follower.update();
+
+        lastPose = follower.pose();
 
         Pose robotpos = follower.pose();
 
@@ -152,9 +156,9 @@ public class PedroSubsystem extends SubsystemBase {
 
             double allianceAngle;
             if (alliance == Alliance.RED) {
-                allianceAngle = AngleUnit.normalizeRadians(follower.pose().heading() + Math.toRadians(180));
+                allianceAngle = follower.pose().heading();
             } else {
-                allianceAngle = AngleUnit.normalizeRadians(follower.pose().heading() - Math.toRadians(180));
+                allianceAngle = AngleUnit.normalizeRadians(follower.pose().heading() + Math.toRadians(180));
             }
 
             if (gamepad.right_trigger > 0.3) {

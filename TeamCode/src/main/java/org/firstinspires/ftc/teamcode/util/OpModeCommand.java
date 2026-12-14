@@ -5,11 +5,11 @@ import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
-import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.Subsystem;
 
 import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.FernandaSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LLSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.NiconiconiiSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PedroSubsystem;
@@ -18,14 +18,14 @@ import java.util.List;
 
 public abstract class OpModeCommand extends OpMode {
     public NiconiconiiSubsystem intakeSubsystem;
-    public AndreaSubsystem shooterSubsystem;
+    public AndreaSubsystem pollenSubsystem;
+    public FernandaSubsystem nectarSubsystem;
     public AlecSubsystem transferSubsystem;
     public LLSubsystem llSubsystem;
 
     public PedroSubsystem pedroSubsystem;
 
     public final Alliance alliance;
-
 
     private List<Subsystem> subsystems;
 
@@ -50,7 +50,8 @@ public abstract class OpModeCommand extends OpMode {
                 llSubsystem = new LLSubsystem(hardwareMap, alliance),
                 pedroSubsystem = new PedroSubsystem(hardwareMap,llSubsystem,alliance),
                 intakeSubsystem = new NiconiconiiSubsystem(hardwareMap),
-                shooterSubsystem = new AndreaSubsystem(hardwareMap,llSubsystem),
+                pollenSubsystem = new AndreaSubsystem(hardwareMap,llSubsystem),
+                nectarSubsystem = new FernandaSubsystem(hardwareMap, llSubsystem),
                 transferSubsystem = new AlecSubsystem(hardwareMap)
         );
 
@@ -67,6 +68,7 @@ public abstract class OpModeCommand extends OpMode {
     public final void loop() {
         CommandScheduler.getInstance().run();
         PanelsTelemetry.INSTANCE.getTelemetry().update();
+
         run();
     }
 

@@ -5,31 +5,32 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.FernandaSubsystem;
 
 public class AndreaShootCmd extends CommandBase {
 
     AndreaSubsystem subsystem;
+    AlecSubsystem transfersubsystem;
     double pollenTargetVelocity;
-    double nectarTargetVelcoity;
 
     ElapsedTime waitShoot = new ElapsedTime();
 
-    public AndreaShootCmd(AndreaSubsystem subsystem, double pollenTargetVelocity, double nectarTargetVelocity) {
+    public AndreaShootCmd(AndreaSubsystem subsystem, AlecSubsystem transfersubsystem, double pollenTargetVelocity) {
         this.subsystem = subsystem;
+        this.transfersubsystem = transfersubsystem;
         this.pollenTargetVelocity = pollenTargetVelocity;
-        this.nectarTargetVelcoity = nectarTargetVelocity;
         addRequirements(subsystem);
     }
 
     @Override
     public void execute() {
         subsystem.setPollenTargetVelocity(pollenTargetVelocity);
-        subsystem.setNectarTargetVelocity(nectarTargetVelcoity);
     }
 
     @Override
     public void end(boolean interrupted) {
-        subsystem.constantVelcocity();
+        subsystem.santiagoAmaAMechrams();
+        transfersubsystem.parabolasClose();
     }
 
 }

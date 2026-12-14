@@ -7,7 +7,6 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.seattlesolvers.solverslib.command.Command;
-import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
 import com.seattlesolvers.solverslib.command.ParallelDeadlineGroup;
 import com.seattlesolvers.solverslib.command.ParallelRaceGroup;
@@ -17,9 +16,8 @@ import com.seattlesolvers.solverslib.command.WaitCommand;
 import org.firstinspires.ftc.teamcode.command.intake.FlorGetOutCmd;
 import org.firstinspires.ftc.teamcode.command.intake.FlorInCmd;
 import org.firstinspires.ftc.teamcode.command.intake.IntakeInCmd;
-import org.firstinspires.ftc.teamcode.command.shooter.AndreaChargeShootCmd;
-import org.firstinspires.ftc.teamcode.command.shooter.AndreaConstantShootCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaShootParabolasCmd;
+import org.firstinspires.ftc.teamcode.command.shooter.FernandaShootParabolasCmd;
 import org.firstinspires.ftc.teamcode.command.transfer.ParabolasCloseCmd;
 import org.firstinspires.ftc.teamcode.command.transfer.TransferInCmd;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -42,12 +40,14 @@ public class AutoRedGood extends OpModeCommand {
 
         //RESOLVER PROBLEMA
         autoCommand = new SequentialCommandGroup(
-
                 pedroSubsystem.setPoseCmd(start),
 
-                new AndreaShootParabolasCmd(
-                        shooterSubsystem, transferSubsystem, intakeSubsystem, 3100, 3250
-                ).withTimeout(4000),
+                new ParallelDeadlineGroup(
+                        new WaitCommand(4000),
+                        new AndreaShootParabolasCmd(
+                                pollenSubsystem, transferSubsystem, intakeSubsystem, 3150
+                        )
+                ),
 
                 //hola primer disparo se supone
 
@@ -62,6 +62,7 @@ public class AutoRedGood extends OpModeCommand {
                         pedroSubsystem.followPathCmd(firstGrabFlower()).withTimeout(2000),
                         new TransferInCmd(transferSubsystem),
                         new IntakeInCmd(intakeSubsystem)
+
                 ),
 
                 new ParallelDeadlineGroup(
@@ -89,9 +90,12 @@ public class AutoRedGood extends OpModeCommand {
                 ),
 
 
-                new AndreaShootParabolasCmd(
-                        shooterSubsystem, transferSubsystem, intakeSubsystem, 3150, 3250)
-                        .withTimeout(4500),
+                new ParallelDeadlineGroup(
+                        new WaitCommand(4000),
+                        new AndreaShootParabolasCmd(
+                                pollenSubsystem, transferSubsystem, intakeSubsystem, 3150
+                        )
+                ),
 
                 new ParallelDeadlineGroup(
                         pedroSubsystem.followPathCmd(goToFlower2()).withTimeout(2000),
@@ -132,9 +136,12 @@ public class AutoRedGood extends OpModeCommand {
                 ),
 
                 new ParallelDeadlineGroup(
-                        new AndreaShootParabolasCmd(
-                                shooterSubsystem, transferSubsystem, intakeSubsystem, 3150, 3250
-                        ).withTimeout(4500),
+                        new ParallelDeadlineGroup(
+                                new WaitCommand(4000),
+                                new AndreaShootParabolasCmd(
+                                        pollenSubsystem, transferSubsystem, intakeSubsystem, 3150
+                                )
+                        ),
                         new SequentialCommandGroup(
                                 pedroSubsystem.followPathCmd(shootFlower()),
                                 new WaitCommand(1000)
@@ -209,7 +216,9 @@ public class AutoRedGood extends OpModeCommand {
 
     private final Pose parkStart = poseFactory.of(61, 130, 90);
 
-    private final Pose park = poseFactory.of(18, 118, 90);
+    private final Pose park = poseFactory.of(13.5, 93.5, 90);
+
+    private final Pose parkControl1 = poseFactory.of(38, 87, 0);
 
     public Path moveToFlower1() {
         return Paths.curve(start, moveToFlower1Control1, moveToFlower1).linear(start, moveToFlower1);
@@ -265,6 +274,7 @@ public class AutoRedGood extends OpModeCommand {
     }
 
     public Path park() {
-        return Paths.line(parkStart, park).linear(parkStart, park);
+        return Paths.curve(parkStart, parkControl1, park).linear(parkStart, park);
     }
+
 }

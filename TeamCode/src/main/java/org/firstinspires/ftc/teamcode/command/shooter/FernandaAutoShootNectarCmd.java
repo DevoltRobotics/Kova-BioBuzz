@@ -3,13 +3,16 @@ package org.firstinspires.ftc.teamcode.command.shooter;
 import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.util.InterpLUT;
 
+import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.FernandaSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LLSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PedroSubsystem;
 
-public class AndreaAutoShootCmd extends CommandBase {
+public class FernandaAutoShootNectarCmd extends CommandBase {
 
-    AndreaSubsystem subsystem;
+    FernandaSubsystem subsystem;
+    AlecSubsystem transferSubsystem;
     PedroSubsystem pedroSubsystem;
     LLSubsystem llSubsystem;
 
@@ -21,7 +24,7 @@ public class AndreaAutoShootCmd extends CommandBase {
     static  {
 
         nectarLUT.add(0.67, 3250);
-        nectarLUT.add(0.72, 3300);
+        nectarLUT.add(0.72, 3400);
         nectarLUT.add(0.75, 3200);
         nectarLUT.add(0.82, 3250);
         nectarLUT.add(0.9, 3250);
@@ -61,8 +64,9 @@ public class AndreaAutoShootCmd extends CommandBase {
 
     }
 
-    public AndreaAutoShootCmd(AndreaSubsystem subsystem, PedroSubsystem pedroSubsystem, LLSubsystem llSubsystem) {
+    public FernandaAutoShootNectarCmd(FernandaSubsystem subsystem, AlecSubsystem transferSubsystem, PedroSubsystem pedroSubsystem, LLSubsystem llSubsystem) {
         this.subsystem = subsystem;
+        this.transferSubsystem = transferSubsystem;
         this.pedroSubsystem = pedroSubsystem;
         this.llSubsystem = llSubsystem;
 
@@ -72,17 +76,16 @@ public class AndreaAutoShootCmd extends CommandBase {
     @Override
     public void execute() {
         if (llSubsystem.getTA() != null) {
-            subsystem.setPollenTargetVelocity(pollenLUT.get(llSubsystem.getTA()));
             subsystem.setNectarTargetVelocity(nectarLUT.get(llSubsystem.getTA()));
         } else {
-            subsystem.setPollenTargetVelocity(odoPollenLUT.get(pedroSubsystem.getDistanceToGoal()));
             subsystem.setNectarTargetVelocity(odoNectarLUT.get(pedroSubsystem.getDistanceToGoal()));
         }
     }
 
     @Override
     public void end(boolean interrupted) {
-        subsystem.constantVelcocity();
+        subsystem.santiagoAmaAMechrams();
+        transferSubsystem.parabolasClose();
     }
 
 }

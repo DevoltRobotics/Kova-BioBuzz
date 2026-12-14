@@ -10,7 +10,8 @@ import org.firstinspires.ftc.teamcode.command.intake.FlorGetOutCmd;
 import org.firstinspires.ftc.teamcode.command.intake.FlorInCmd;
 import org.firstinspires.ftc.teamcode.command.intake.IntakeInCmd;
 import org.firstinspires.ftc.teamcode.command.intake.IntakeOutCmd;
-import org.firstinspires.ftc.teamcode.command.shooter.AndreaAutoShootCmd;
+import org.firstinspires.ftc.teamcode.command.shooter.AndreaAutoShootPollenCmd;
+import org.firstinspires.ftc.teamcode.command.shooter.FernandaAutoShootNectarCmd;
 import org.firstinspires.ftc.teamcode.command.shooter.AndreaShootCmd;
 import org.firstinspires.ftc.teamcode.command.transfer.TransferInCmd;
 import org.firstinspires.ftc.teamcode.command.transfer.TransferOutCmd;
@@ -34,8 +35,8 @@ public class Test extends OpModeCommand {
     public void initialize() {
         dani = new GamepadEx(gamepad2);
         ines = new GamepadEx(gamepad1);
-        Trigger shooterShoot = new Trigger(() -> gamepad2.right_trigger > 0.3);
-        Trigger shooterLLShoot = new Trigger(() -> gamepad2.left_trigger > 0.3);
+        Trigger shooterPollenShoot = new Trigger(() -> gamepad2.right_trigger > 0.3);
+        Trigger shooterNectarShoot = new Trigger(() -> gamepad2.left_trigger > 0.3);
 
 
 
@@ -53,9 +54,9 @@ public class Test extends OpModeCommand {
                 .whileHeld(new FlorGetOutCmd(intakeSubsystem));
 
 
-        shooterShoot.whileActiveContinuous(new AndreaShootCmd(shooterSubsystem, pollenTargetVelocity, nectarTargetVelocity));
+        shooterPollenShoot.whileActiveContinuous(new AndreaAutoShootPollenCmd(pollenSubsystem, transferSubsystem, pedroSubsystem, llSubsystem));
 
-        shooterLLShoot.whileActiveContinuous(new AndreaAutoShootCmd(shooterSubsystem, pedroSubsystem, llSubsystem));
+        shooterNectarShoot.whileActiveContinuous(new FernandaAutoShootNectarCmd(nectarSubsystem, transferSubsystem, pedroSubsystem, llSubsystem));
     }
 
     @Override

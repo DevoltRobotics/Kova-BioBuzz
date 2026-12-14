@@ -16,6 +16,7 @@ public class NiconiconiiSubsystem extends SubsystemBase {
 
     DcMotor intake;
     Servo flor;
+    Servo luz;
 
     ElapsedTime ballTimer;
 
@@ -26,12 +27,13 @@ public class NiconiconiiSubsystem extends SubsystemBase {
 
     double howManyBalls;
 
-    //double distanceLaser = laser.getDistance(DistanceUnit.CM);
+   // double distanceLaser = laser.getDistance(DistanceUnit.CM);
 
     public NiconiconiiSubsystem(HardwareMap hMap) {
         intake = hMap.get(DcMotor.class, "intake");
         flor = hMap.get(Servo.class, "flor");
-        //laser = hMap.get(DistanceSensor.class, "laser");
+       // laser = hMap.get(DistanceSensor.class, "laser");
+        luz = hMap.get(Servo.class, "luz");
 
         florGetOut();
     }
@@ -53,7 +55,7 @@ public class NiconiconiiSubsystem extends SubsystemBase {
 
     public void florIn() {
         flor.setPosition(florIn);
-    }//HAY QUE AJUSTAR LAS POSICIONES DE LA FLOOOORRRR
+    }
 
     public void florGetOut() {
         flor.setPosition(florGetOut);
@@ -70,5 +72,13 @@ public class NiconiconiiSubsystem extends SubsystemBase {
     public void intakeStop() {
         intake.setPower(0);
     }
+
+//    public void ballDeteccted() {
+//        if (!Double.isNaN(distanceLaser)) {
+//            luz.setPosition(0.444);
+//        }else {
+//            luz.setPosition(0.722);
+//        }
+//    }
 
 }

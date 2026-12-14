@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -9,10 +10,14 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 //TRANSFER
+@Configurable
 public class AlecSubsystem extends SubsystemBase {
 
     DcMotor transfer;
     Servo parabolas;
+
+    public static double parabolasClose = 0.7;
+    public static double parabolasOpen = 0.3;
 
 
     public AlecSubsystem(HardwareMap hMap) {
@@ -20,6 +25,8 @@ public class AlecSubsystem extends SubsystemBase {
         parabolas = hMap.get(Servo.class, "paraB");
 
         parabolas.setDirection(Servo.Direction.REVERSE);
+
+        parabolasClose();
     }
 
     public void periodic() {
@@ -41,7 +48,7 @@ public class AlecSubsystem extends SubsystemBase {
     }
 
     public void parabolasOpen() {
-        parabolas.setPosition(1); //open
+        parabolas.setPosition(parabolasOpen);
         PanelsTelemetry.INSTANCE.getFtcTelemetry().addLine("ABIERTO");
     }
 
@@ -51,7 +58,7 @@ public class AlecSubsystem extends SubsystemBase {
 
 
     public void parabolasClose() {
-        parabolas.setPosition(0.7); //open
+        parabolas.setPosition(parabolasClose);
         PanelsTelemetry.INSTANCE.getFtcTelemetry().addLine("CERRADO");
     }
 

@@ -4,11 +4,11 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
 
-public class AndreaConstantShootCmd extends CommandBase {
+public class ConstantShootCmd extends CommandBase {
 
     AndreaSubsystem subsystem;
 
-    public AndreaConstantShootCmd(AndreaSubsystem subsystem) {
+    public ConstantShootCmd(AndreaSubsystem subsystem) {
         this.subsystem = subsystem;
         addRequirements(subsystem);
     }

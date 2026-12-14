@@ -7,17 +7,17 @@ import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 
 import org.firstinspires.ftc.teamcode.subsystems.AlecSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.AndreaSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.NiconiconiiSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.FernandaSubsystem;
 
-public class AndreaChargeShootCmd extends ParallelCommandGroup {
+public class FernandaChargeNectarShootCmd extends ParallelCommandGroup {
 
-    public AndreaChargeShootCmd(AndreaSubsystem andreaSubsystem, AlecSubsystem alecSubsystem, double pollenTargetVelocity, double nectarTargetVelocity) {
+    public FernandaChargeNectarShootCmd(FernandaSubsystem fernandaSubsystem, AlecSubsystem alecSubsystem, double nectarTargetVelocity) {
         super(
-                new AndreaShootCmd(andreaSubsystem, pollenTargetVelocity, nectarTargetVelocity),
+                new FernandaShootCmd(fernandaSubsystem, alecSubsystem, nectarTargetVelocity),
 
                 new SequentialCommandGroup(
                         new InstantCommand(() -> alecSubsystem.parabolasClose()),
-                        new WaitUntilCommand(() -> Math.abs(andreaSubsystem.getNectarError()) < 60 && Math.abs(andreaSubsystem.getPollenError()) < 60)
+                        new WaitUntilCommand(() -> Math.abs(fernandaSubsystem.getNectarError()) < 60)
                     //    new InstantCommand(() -> alecSubsystem.transShootOut()),
                     //    new InstantCommand(() -> alecSubsystem.parabolasOpen()),
                      //   new InstantCommand(() -> alecSubsystem.transferShoot()),
