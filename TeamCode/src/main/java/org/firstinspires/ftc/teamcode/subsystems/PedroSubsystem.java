@@ -108,10 +108,10 @@ public class PedroSubsystem extends SubsystemBase {
 
         field.update();
 
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("Pose", follower.pose());
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("Distance To Goal", distance);
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("Angle To Goal", targetAngle);
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("HivePos", hivepos);
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("Pedro/Pose", follower.pose());
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("Pedro/DistanceToGoal", distance);
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("Pedro/AngleToGoal", targetAngle);
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("Pedro/HivePosition", hivepos);
     }
 
     public double getDistanceToGoal() {
@@ -186,22 +186,22 @@ public class PedroSubsystem extends SubsystemBase {
 
 
                 PanelsTelemetry.INSTANCE.getTelemetry().addData(
-                        "Current Angle (degrees)",
+                        "Pedro/CurrentAngleDeg",
                         Math.toDegrees(follower.pose().heading())
                 );
 
                 PanelsTelemetry.INSTANCE.getTelemetry().addData(
-                        "Target Angle (degrees)",
+                        "Pedro/TargetAngleDeg",
                         Math.toDegrees(targetAngle)
                 );
 
                 PanelsTelemetry.INSTANCE.getTelemetry().addData(
-                        "Angle Error (degrees)",
+                        "Pedro/AngleErrorDeg",
                         Math.toDegrees(angleError)
                 );
 
                 PanelsTelemetry.INSTANCE.getTelemetry().addData(
-                        "Turn Power",
+                        "Pedro/TurnPower",
                         turnPower
                 );
             } else {
@@ -220,7 +220,7 @@ public class PedroSubsystem extends SubsystemBase {
                 } else {
                     follower.setPose(new Pose(132, 130, Math.toRadians(180)));
                 }
-                PanelsTelemetry.INSTANCE.getTelemetry().addData("FieldCentricCmd", "Resetting heading to 0");
+                PanelsTelemetry.INSTANCE.getTelemetry().addData("Pedro/FieldCentricStatus", "Resetting heading to 0");
             }
         }
     }

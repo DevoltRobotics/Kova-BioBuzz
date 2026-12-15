@@ -108,9 +108,9 @@ public class AndreaSubsystem extends SubsystemBase {
 
         PanelsTelemetry.INSTANCE.getTelemetry().addData("Pollen/CurrentVelocity", currentVel);
 
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterPollenPowerPID", shooterPollenMotor.getPower());
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("Pollen/MotorPower", shooterPollenMotor.getPower());
 
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterPollenPower", pollenReference);
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("Pollen/Feedforward", pollenReference);
 /*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
     }
 /*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */

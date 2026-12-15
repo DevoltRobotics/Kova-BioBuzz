@@ -30,7 +30,7 @@ public class LLSubsystem extends SubsystemBase {
     @Override
     public void periodic() {
         result = limelight.getLatestResult();
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("tA", result.getTa());
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("Limelight/TargetArea", result.getTa());
     }
 
     public Double getTA() {

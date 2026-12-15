@@ -30,7 +30,7 @@ public class AlecSubsystem extends SubsystemBase {
     }
 
     public void periodic() {
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("posicion para", parabolas.getPosition());
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("Transfer/ParabolasPosition", parabolas.getPosition());
     }
 
     public void transferIn() {

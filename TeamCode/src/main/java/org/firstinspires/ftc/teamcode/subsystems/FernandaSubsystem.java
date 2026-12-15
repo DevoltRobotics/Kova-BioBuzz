@@ -106,9 +106,9 @@ public class FernandaSubsystem extends SubsystemBase {
 
         PanelsTelemetry.INSTANCE.getTelemetry().addData("Nectar/CurrentVelocity", currentVel);
 
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterNectarPowerPID", shooterNectarMotor.getPower());
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("Nectar/MotorPower", shooterNectarMotor.getPower());
 
-        PanelsTelemetry.INSTANCE.getTelemetry().addData("shooterNectarPower", nectarReference);
+        PanelsTelemetry.INSTANCE.getTelemetry().addData("Nectar/Feedforward", nectarReference);
 /*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
     }
 /*  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
